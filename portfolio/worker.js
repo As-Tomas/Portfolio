@@ -99,9 +99,16 @@ async function signIn(request, origin, env) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.protocol === 'http:' && !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') return accessResponse(403);
+      url.protocol = 'https:';
+      return Response.redirect(url, 308);
+    }
+
     if (!pinPattern.test(env.PORTFOLIO_PIN) || !(env.SESSION_SECRET?.length >= 32)) return accessResponse(503);
 
-    const { origin, pathname } = new URL(request.url);
+    const { origin, pathname } = url;
     if (request.method === 'POST' && pathname === '/') return signIn(request, origin, env);
     if (request.method !== 'GET' && request.method !== 'HEAD') return accessResponse(405);
 

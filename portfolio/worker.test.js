@@ -35,6 +35,19 @@ test('an anonymous visitor sees the PIN form and cannot request portfolio files'
   }
 });
 
+test('public HTTP requests go to HTTPS before showing the PIN form', async () => {
+  const publicUrl = 'http://portfolio.example/';
+  const response = await worker.fetch(new Request(publicUrl), env);
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get('Location'), `${origin}/`);
+
+  const post = await worker.fetch(new Request(publicUrl, { method: 'POST' }), env);
+  assert.equal(post.status, 403);
+
+  const local = await worker.fetch(new Request('http://127.0.0.1:8787/'), env);
+  assert.equal(local.status, 200);
+});
+
 test('only the correct PIN creates a signed session that opens the page and its files', async () => {
   const wrong = await submit('111111');
   assert.equal(wrong.status, 401);
