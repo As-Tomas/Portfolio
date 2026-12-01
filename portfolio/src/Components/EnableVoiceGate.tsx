@@ -17,21 +17,11 @@ const EnableVoiceGate = ({ onEnable, className = '' }: EnableVoiceGateProps) => 
 
   return (
     <div
-      className={`voice-gate relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-white/10 p-8 text-white shadow-2xl shadow-emerald-500/20 backdrop-blur-xl transition-all duration-300 hover:border-emerald-300/40 hover:bg-white/20 ${className}`}
+      className={`voice-gate relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-slate-900 p-8 text-white shadow-2xl shadow-emerald-500/20 transition-colors duration-300 hover:border-emerald-300/40 ${className}`}
       style={{
-        backgroundImage: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(15, 118, 110, 0.2))',
+        backgroundImage: 'radial-gradient(ellipse at top, rgba(16, 185, 129, 0.15), transparent 65%), linear-gradient(135deg, transparent, rgba(15, 118, 110, 0.2))',
       }}
     >
-      <span className="pointer-events-none absolute inset-0 -z-10 opacity-60 blur-3xl">
-        <span
-          className="absolute left-1/2 top-0 h-32 w-32 -translate-x-1/2 rounded-full bg-emerald-400/40"
-          aria-hidden
-        />
-        <span
-          className="absolute bottom-0 right-0 h-40 w-40 rounded-full bg-cyan-500/30"
-          aria-hidden
-        />
-      </span>
       <h2 className="text-center text-2xl font-semibold text-white sm:text-3xl">Enable AI Assistants</h2>
       <p className="mt-3 text-center text-sm text-slate-100/80 sm:text-base">
         AI agents are running on this site, so please confirm you are human to access all features.

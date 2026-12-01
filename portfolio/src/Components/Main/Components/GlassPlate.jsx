@@ -113,7 +113,7 @@ const GlassPlate = ({ setContent }) => {
               {navItems.map(item => (
                 <button
                   key={item.id}
-                  className={`flex w-full items-center gap-2 md:gap-3 rounded-2xl px-3 md:px-5 py-2 md:py-3 transition-all ${isActive(item.id)}`}
+                  className={`flex w-full items-center gap-2 md:gap-3 rounded-2xl px-3 md:px-5 py-2 md:py-3 transition-colors ${isActive(item.id)}`}
                   onClick={() => handleNavClick(item.id)}
                 >
                   <span className='text-white h-4 w-4 md:h-5 md:w-5 [&>svg]:h-full [&>svg]:w-full'>
@@ -197,9 +197,9 @@ const GlassPlate = ({ setContent }) => {
             <section
               ref={contentSectionRef}
               tabIndex='-1'
-              className='glass-panel bg-white/10 px-6 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 text-white/90 overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-cyan-400'
+              className='glass-panel relative bg-white/10 px-6 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 text-white/90 overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-cyan-400'
             >
-              <div className='pointer-events-none absolute -right-16 -top-12 h-48 w-48 rounded-full bg-[#00bbf9]/30 blur-3xl' aria-hidden='true' />
+              <div className='pointer-events-none absolute -right-16 -top-12 h-48 w-48 bg-[radial-gradient(circle,rgba(0,187,249,0.22),transparent_70%)]' aria-hidden='true' />
               <div className='relative z-10 space-y-6'>
                 <Suspense fallback={<p role='status'>Loading technologies…</p>}>
                   {renderComponent()}

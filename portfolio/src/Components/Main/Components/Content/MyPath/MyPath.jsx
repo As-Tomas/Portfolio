@@ -88,7 +88,7 @@ const MyPath = () => {
 
   return (
     <div className='mypath flex h-full w-full flex-col gap-10 overflow-y-auto px-2 py-6 text-white'>
-      <div className='mx-auto flex w-full max-w-5xl flex-col gap-10 rounded-[32px] border border-white/15 bg-white/6 px-6 py-10 sm:px-10 sm:py-14 shadow-[0_40px_80px_rgba(15,23,42,0.45)] backdrop-blur-3xl'>
+      <div className='mx-auto flex w-full max-w-5xl flex-col gap-10 rounded-[32px] border border-white/15 bg-white/10 px-6 py-10 sm:px-10 sm:py-14 shadow-[0_18px_40px_rgba(15,23,42,0.35)]'>
         <header className='text-center space-y-4'>
           <p className='text-xs uppercase tracking-[0.4em] text-white/50'>Growth timeline</p>
           <h1 className='text-3xl font-semibold text-white'>My Path</h1>

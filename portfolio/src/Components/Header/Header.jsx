@@ -19,7 +19,7 @@ const Header = ({ content, setContent }) => {
     <div className="group">
       <header
         className="z-30 fixed top-0 left-0 w-full h-16 px-6 sm:px-12 lg:px-20 flex items-center justify-between
-      bg-white/10 border-b border-white/25 backdrop-blur-2xl rounded-b-2xl shadow-[0_18px_35px_rgba(15,23,42,0.22)]"
+      glass-bar border-b border-white/25 rounded-b-2xl shadow-[0_18px_35px_rgba(15,23,42,0.22)]"
       >
          
          <h1 className=" text-2xl sm:text-3xl font-medium">
@@ -41,18 +41,11 @@ const Header = ({ content, setContent }) => {
              id="mobile-menu"
              className={`sm:block text-xl ${
                isMobileMenuOpen
-                 ? 'z-50 flex flex-col justify-start items-start absolute p-6 pr-16 gap-5 top-full right-0 rounded-2xl overflow-hidden sm:overflow-visible sm:rounded-none border border-white/25 sm:border-0 shadow-[0_18px_45px_rgba(15,23,42,0.35)] sm:shadow-none'
+                 ? 'z-50 flex flex-col justify-start items-start absolute p-6 pr-16 gap-5 top-full right-0 rounded-2xl bg-[#202346] sm:bg-transparent border border-white/25 sm:border-0 shadow-[0_18px_45px_rgba(15,23,42,0.35)] sm:shadow-none'
                  : 'hidden space-x-8'
              }`}
              aria-label="main"
            >
-             {isMobileMenuOpen && (
-               <span
-                 className="sm:hidden pointer-events-none absolute inset-0 -z-10 bg-white/40 backdrop-blur-3xl"
-                 aria-hidden="true"
-               />
-             )}
-
              
              <a
                href="#About"
@@ -77,11 +70,7 @@ const Header = ({ content, setContent }) => {
            </nav>
          </div>       
       </header>
-      <div className=" z-20 fixed backdrop-blur-md top-0 left-0 w-full overflow-x-hidden h-16 before:absolute before:top-0 before:left-[-100%] rounded-b-2xl
-   before:w-full before:h-full before:content-'' before:bg-gradient-to-r before:from-transparent before:via-[rgba(255,255,255,0.3)] 
-   before:to-transparent before:transition-all before:duration-500 before:group-hover:left-[130%]"
-      >
-      </div>
+      <div className="bar-shine fixed inset-x-0 top-0 z-[31] h-16 rounded-b-2xl" aria-hidden="true" />
     </div>
     
 

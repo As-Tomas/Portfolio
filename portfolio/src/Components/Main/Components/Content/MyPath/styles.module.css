@@ -55,21 +55,29 @@
 
 .card {
   opacity: 0;
-  transform: translate3d(0, 48px, 0);
-  transition: transform 700ms ease, opacity 700ms ease;
+  transform: translateY(20px);
+  transition: transform 360ms ease-out, opacity 360ms ease-out;
 }
 
 @media (min-width: 640px) {
   .cardLeft {
-    transform: translate3d(-56px, 24px, 0);
+    transform: translate(-24px, 12px);
   }
 
   .cardRight {
-    transform: translate3d(56px, 24px, 0);
+    transform: translate(24px, 12px);
   }
 }
 
 .cardShow {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

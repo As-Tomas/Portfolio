@@ -1,341 +1,124 @@
-import {
-  MotionValue,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-const MAX_ICON_SIZE = 100;
-const BASE_ICON_SIZE = 40;
-const VERTICAL_PADDING = 36;
-const DEFAULT_DOCK_HEIGHT = MAX_ICON_SIZE + VERTICAL_PADDING;
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 
 export default function ProjectsNav({
   onProjectSelect,
   projectData,
   selectedProjectId,
-}) {
-  const [isCompact, setIsCompact] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth < 1024;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const update = () => {
-      // Tablets and mobile always use compact mode
-      // Desktop (>= 1024px) never uses compact mode
-      setIsCompact(window.innerWidth < 1024);
-    };
-
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  return (
-    <div
-      id="project-dock-container"
-      className={`mx-auto flex w-full min-w-0 flex-col items-center gap-2 ${
-        !isCompact ? "sm:w-auto sm:min-w-0 sm:self-end sm:items-end" : ""
-      }`}
-    >
-      <span
-        id="project-dock-hint"
-        className="text-xs uppercase tracking-[0.3em] text-white/60"
-      >
-        drag to explore
-      </span>
-      <Dock
-        projects={projectData}
-        onProjectSelect={onProjectSelect}
-        selectedProjectId={selectedProjectId}
-        isCompact={isCompact}
-      />
-    </div>
-  );
-}
-
-function Dock({
-  projects,
-  onProjectSelect,
-  selectedProjectId,
-  isCompact,
 }: {
-  projects: Array<{
-    id: number;
-    name: string;
-    technologies: string[];
-  }>;
   onProjectSelect: (projectId: number) => void;
+  projectData: Array<{ id: number; name: string; technologies: string[] }>;
   selectedProjectId: number;
-  isCompact: boolean;
 }) {
-  let mouseX = useMotionValue(Infinity);
   const listRef = useRef<HTMLUListElement>(null);
-  const lockedListHeightRef = useRef(DEFAULT_DOCK_HEIGHT);
-  const [isDraggingList, setIsDraggingList] = useState(false);
-  const [listSize, setListSize] = useState<{ height: number } | null>(
-    // Only apply fixed sizing when NOT in compact mode (desktop with few projects)
-    !isCompact && typeof window !== 'undefined'
-      ? { height: DEFAULT_DOCK_HEIGHT }
-      : null
-  );
-  const dragStateRef = useRef({
-    pointerId: null as number | null,
-    startX: 0,
-    scrollLeft: 0,
-    hasMoved: false,
-  });
-
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    if (!list) {
-      return;
-    }
-
-    const updateHeight = (heightOverride?: number) => {
-      // Only apply fixed height when NOT in compact mode
-      // Compact mode (mobile/tablet) uses natural CSS flow
-      if (isCompact) {
-        setListSize(null);
-        return;
-      }
-
-      const measuredHeight = Math.max(
-        DEFAULT_DOCK_HEIGHT,
-        heightOverride ?? list.scrollHeight
-      );
-      if (measuredHeight > lockedListHeightRef.current) {
-        lockedListHeightRef.current = measuredHeight;
-      }
-      setListSize({ height: lockedListHeightRef.current });
-    };
-
-    updateHeight();
-
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        updateHeight(entry.contentRect.height);
-      }
-    });
-
-    resizeObserver.observe(list);
-
-    const handleWindowResize = () => {
-      // Reset sizing on resize - let updateHeight recalculate
-      if (isCompact) {
-        setListSize(null);
-        return;
-      }
-
-      lockedListHeightRef.current = Math.max(
-        lockedListHeightRef.current,
-        list.scrollHeight
-      );
-      setListSize({ height: lockedListHeightRef.current });
-    };
-
-    window.addEventListener("resize", handleWindowResize);
-
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", handleWindowResize);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projects.length, isCompact]);
+  const [isDragging, setIsDragging] = useState(false);
+  const drag = useRef<{ id: number; startX: number; scrollLeft: number } | null>(null);
+  const dragged = useRef(false);
 
   useEffect(() => {
     const list = listRef.current;
-    if (!list) {
-      return;
+    const selected = list?.querySelector(`#project-dock-item-${selectedProjectId}`);
+    if (!list || !selected) return;
+
+    const area = list.getBoundingClientRect();
+    const item = selected.getBoundingClientRect();
+    const left = item.left < area.left ? item.left - area.left : Math.max(0, item.right - area.right);
+    if (left) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      list.scrollBy({ left, behavior: reducedMotion ? "auto" : "smooth" });
     }
-    const activeItem = list.querySelector<HTMLElement>(
-      `#project-dock-item-${selectedProjectId}`
-    );
-    activeItem?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "nearest",
-    });
   }, [selectedProjectId]);
 
-  const handleClick = (projectId: number) => {
-    onProjectSelect(projectId);
-  };
+  const handlePointerDown = (event: PointerEvent<HTMLUListElement>) => {
+    if (drag.current) return;
+    dragged.current = false;
+    if (event.pointerType === "touch" || event.button !== 0) return;
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLUListElement>) => {
-    const list = listRef.current;
-    if (!list) {
-      return;
-    }
-    // Track pointer down but don't capture yet
-    dragStateRef.current = {
-      pointerId: event.pointerId,
+    drag.current = {
+      id: event.pointerId,
       startX: event.clientX,
-      scrollLeft: list.scrollLeft,
-      hasMoved: false,
+      scrollLeft: event.currentTarget.scrollLeft,
     };
   };
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLUListElement>) => {
-    // Check if this pointer is the one we're tracking
-    if (dragStateRef.current.pointerId !== event.pointerId) {
-      return;
-    }
-    const list = listRef.current;
-    if (!list) {
-      return;
-    }
-    const delta = event.clientX - dragStateRef.current.startX;
+  const handlePointerMove = (event: PointerEvent<HTMLUListElement>) => {
+    const start = drag.current;
+    if (start?.id !== event.pointerId) return;
 
-    // Only start dragging if moved more than 5 pixels
-    if (Math.abs(delta) > 5) {
-      if (!dragStateRef.current.hasMoved) {
-        // First time detecting movement - capture pointer and set dragging state
-        dragStateRef.current.hasMoved = true;
-        setIsDraggingList(true);
-        try {
-          list.setPointerCapture(event.pointerId);
-        } catch {
-          // ignore if capture fails
-        }
+    const list = event.currentTarget;
+    const delta = event.clientX - start.startX;
+    if (!dragged.current) {
+      if (Math.abs(delta) <= 5) return;
+
+      dragged.current = true;
+      setIsDragging(true);
+      try {
+        list.setPointerCapture(event.pointerId);
+      } catch {
+        // The pointer can end before capture is processed.
       }
-      list.scrollLeft = dragStateRef.current.scrollLeft - delta;
+    }
+    list.scrollLeft = start.scrollLeft - delta;
+  };
+
+  const stopDragging = (event: PointerEvent<HTMLUListElement>) => {
+    if (drag.current?.id !== event.pointerId) return;
+
+    drag.current = null;
+    setIsDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
     }
   };
 
-  const stopDragging = (event: React.PointerEvent<HTMLUListElement>) => {
-    // Skip if this isn't the pointer we're tracking
-    if (dragStateRef.current.pointerId !== event.pointerId) {
-      return;
-    }
-
-    const wasActualDrag = dragStateRef.current.hasMoved;
-
-    // Only need to release capture if we actually captured it
-    if (wasActualDrag && isDraggingList) {
-      const list = listRef.current;
-      if (list) {
-        try {
-          list.releasePointerCapture(event.pointerId);
-        } catch {
-          // ignore
-        }
-      }
-    }
-
-    // Reset drag state
-    dragStateRef.current.pointerId = null;
-    dragStateRef.current.hasMoved = false;
-    if (isDraggingList) {
-      setIsDraggingList(false);
+  const preventDragClick = (event: MouseEvent<HTMLUListElement>) => {
+    if (dragged.current && event.detail > 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      dragged.current = false;
     }
   };
 
   return (
     <nav
-      id="project-dock-nav"
-      className="w-full min-w-0 max-w-full"
-      onMouseMove={(e) => {
-        if (!isCompact) {
-          mouseX.set(e.pageX);
-        }
-      }}
-      onMouseLeave={() => {
-        if (!isCompact) {
-          mouseX.set(Infinity);
-        }
-      }}
+      aria-label="Project picker"
+      className="flex w-full min-w-0 flex-col items-center gap-2 lg:items-end"
     >
+      <span className="text-xs uppercase tracking-[0.3em] text-white/60">
+        drag to explore
+      </span>
       <ul
-        ref={listRef}
         id="project-dock-list"
-        className={`flex min-h-[4rem] max-w-full items-center justify-start gap-4 overflow-x-auto overscroll-x-contain rounded-3xl border border-white/20 bg-white/12 px-5 py-3 shadow-[0_18px_45px_rgba(15,23,42,0.35)] backdrop-blur-2xl [&::-webkit-scrollbar]:hidden touch-pan-x cursor-grab active:cursor-grabbing ${
-          isDraggingList ? "cursor-grabbing" : ""
-        }`}
-        style={
-          listSize
-            ? {
-                height: `${listSize.height}px`,
-                minHeight: `${listSize.height}px`,
-              }
-            : undefined
-        }
+        ref={listRef}
+        className={`flex min-h-[4rem] w-full select-none items-center gap-4 overflow-x-auto overscroll-x-contain rounded-3xl border border-white/20 bg-white/10 px-5 py-3 [scrollbar-width:thin] lg:min-h-[5rem] ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={stopDragging}
         onPointerCancel={stopDragging}
         onPointerLeave={stopDragging}
+        onLostPointerCapture={event => {
+          if (event.target === event.currentTarget) stopDragging(event);
+        }}
+        onClickCapture={preventDragClick}
       >
-        {projects.map((project, index) => (
-          <li key={project.id} id={`project-dock-item-${project.id}`}>
-            <AppIcon
-              mouseX={mouseX}
-              isActive={project.id === selectedProjectId}
-              isCompact={isCompact}
-              onClick={() => handleClick(project.id)}
+        {projectData.map(project => (
+          <li key={project.id} id={`project-dock-item-${project.id}`} className="shrink-0">
+            <button
+              type="button"
+              aria-label={project.name}
+              aria-pressed={project.id === selectedProjectId}
+              className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-2 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 aria-pressed:border-white/60 aria-pressed:bg-white/30 motion-safe:transition-transform motion-safe:duration-200 lg:motion-safe:hover:scale-125 lg:motion-safe:focus-visible:scale-125"
+              onClick={() => onProjectSelect(project.id)}
             >
               <img
                 src={project.technologies[0]}
-                alt={project.name}
-                className="h-full w-full object-contain pointer-events-none select-none"
+                alt=""
+                className="pointer-events-none h-full w-full object-contain"
                 draggable={false}
               />
-            </AppIcon>
+            </button>
           </li>
         ))}
       </ul>
     </nav>
-  );
-}
-
-function AppIcon({
-  mouseX,
-  children,
-  isActive,
-  isCompact,
-  onClick,
-}: {
-  mouseX: MotionValue<number>;
-  children: React.ReactNode;
-  isActive: boolean;
-  isCompact: boolean;
-  onClick: () => void;
-}) {
-  let ref = useRef<HTMLDivElement>(null);
-
-  let distance = useTransform(mouseX, (val) => {
-    let bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-    return val - bounds.x - bounds.width / 2;
-  });
-
-  const baseWidthRange = isCompact ? [40, 40, 40] : [40, 70, 40];
-  let widthSync = useTransform(distance, [-150, 0, 150], baseWidthRange);
-  let width = useSpring(widthSync, { mass: 0.05, stiffness: 225, damping: 12 });
-
-  const activeClasses = isCompact
-    ? isActive
-      ? "border-white/70 bg-white/30 scale-110"
-      : "border-white/20 bg-white/10"
-    : isActive
-    ? "shadow-[0_12px_30px_rgba(131,56,236,0.45)] border-white/50 bg-white/30"
-    : "border-white/20 bg-white/10";
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ width }}
-      className={`flex aspect-square w-10 select-none items-stretch overflow-hidden rounded-2xl border p-2 transition-all duration-200 ${
-        isCompact ? '' : 'hover:scale-110 hover:bg-white/20'
-      } ${activeClasses}`}
-      draggable={false}
-      onClick={onClick}
-    >
-      {children}
-    </motion.div>
   );
 }

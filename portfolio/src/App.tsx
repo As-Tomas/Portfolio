@@ -118,11 +118,6 @@ const App = () => {
 
   const showOverlayGate = !isVoiceEnabled && overlayState !== 'hidden';
 
-  const overlayVisualState =
-    overlayState === 'move'
-      ? { opacity: 0, backdropFilter: 'blur(0px)' }
-      : { opacity: 1, backdropFilter: 'blur(14px)' };
-
   const overlayTransition = { duration: 0.5, ease: 'easeOut' };
 
   const handleOverlayBackgroundInteraction = useCallback(() => {
@@ -347,11 +342,10 @@ const App = () => {
         {showOverlayGate ? (
           <motion.div
             key="voice-gate-overlay"
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/30"
-            style={{ backdropFilter: 'blur(0px)' }}
-            initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={overlayVisualState}
-            exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/75"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: overlayState === 'move' ? 0 : 1 }}
+            exit={{ opacity: 0 }}
             transition={overlayTransition}
             onMouseDown={handleOverlayBackgroundInteraction}
             onTouchStart={handleOverlayBackgroundInteraction}
