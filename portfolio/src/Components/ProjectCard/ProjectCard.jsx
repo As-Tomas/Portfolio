@@ -173,6 +173,7 @@ const ProjectCard = ({ project }) => {
               <img
                 key={index}
                 src={image}
+                decoding="async"
                 alt={`image ${index + 1}`}
                 // ${window.innerHeight < 860 ? " max-w-[8rem] max-h-[10rem]":" max-w-[12rem] max-h-[14rem]"}
                 className={`border-1 border-purple-300 rounded-lg absolute max-h-[14rem] ${

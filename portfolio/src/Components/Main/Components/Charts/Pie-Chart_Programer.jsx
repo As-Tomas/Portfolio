@@ -1,4 +1,5 @@
-import ReactECharts from "echarts-for-react";
+import ReactECharts from "echarts-for-react/lib/core";
+import echarts from "./echarts";
 
 const PieChartProgramer = () => {
   const option = {
@@ -74,7 +75,7 @@ const PieChartProgramer = () => {
     ],
   };
 
-  return <ReactECharts option={option} style={{ height: "300px" }} />;
+  return <ReactECharts echarts={echarts} option={option} style={{ height: "300px" }} />;
 };
 
 export default PieChartProgramer;

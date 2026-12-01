@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Header from './Components/Header/Header';
 import Main from './Components/Main/Main';
 import Footer from './Components/Footer/Footer';
-import EnableVoiceGate from './components/EnableVoiceGate';
+import EnableVoiceGate from './Components/EnableVoiceGate';
 
 const LazyVapiWidget = lazy(async () => {
   const module = await import('@vapi-ai/client-sdk-react');

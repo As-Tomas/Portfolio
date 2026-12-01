@@ -1,4 +1,4 @@
-﻿const productData = [
+const productData = [
   {
     id: 0,
     name: 'PDF Invoice WP plugin ',
@@ -11,7 +11,7 @@
     id: 1,
     name: 'Eletricity cost calculator',
     description: 'Simple Android App for calculation of electricity prices and relief based on consumed kilowatts.',
-    images: ['./data/Projects_Imgs/eletricityCalc/history.jpg', './data/Projects_Imgs/eletricityCalc/mainActivity.jpg'],
+    images: ['./data/Projects_Imgs/eletricityCalc/history.webp', './data/Projects_Imgs/eletricityCalc/mainActivity.jpg'],
     technologies: ['./assets/android.png', './assets/java.svg'],
     links: ['https://github.com/As-Tomas/Eletricity_calculator'],
   },
@@ -67,7 +67,7 @@
     id: 8,
     name: 'Coding Game - spring chalenge 2021',
     description: 'A Community competition Event to Learn Code while Having Fun. I chose to code with C++ and reached the Gold League out of a total 8145 competitors. ',
-    images: ['./data/Projects_Imgs/springChalenge/start.png', './data/Projects_Imgs/springChalenge/game.png', './data/Projects_Imgs/springChalenge/victory.jpg'],
+    images: ['./data/Projects_Imgs/springChalenge/start.webp', './data/Projects_Imgs/springChalenge/game.webp', './data/Projects_Imgs/springChalenge/victory.jpg'],
     technologies: ['./assets/Cplus.svg'],
     links: ['https://github.com/As-Tomas/Spring_Chalenge_2021'],
   },
@@ -76,7 +76,7 @@
     name: 'Berlimo CMS + App',
     description:
       'This project encompasses a cross-platform solution designed to streamline content management and delivery. The main project focuses is simplified management, user communication, and sending personalised information messages. On one end, we have a WordPress CMS seamlessly integrated with a .NET MAUI MVVM App, which acts as the client-side application. The app communicates directly with the WordPress API. This ensures that users of the .NET MAUI app always have access to the latest content updates and messages.',
-    images: ['./data/Projects_Imgs/berlimo/tempPic.png', './data/Projects_Imgs/berlimo/app.jpg', './data/Projects_Imgs/berlimo/projectStructure.png'],
+    images: ['./data/Projects_Imgs/berlimo/tempPic.webp', './data/Projects_Imgs/berlimo/app.jpg', './data/Projects_Imgs/berlimo/projectStructure.png'],
     technologies: ['./assets/dot_net.svg', './assets/wordpress.svg', './assets/csharp.svg', './assets/figma.svg'],
     links: ['https://github.com/As-Tomas/BerlimoApp'],
   },
@@ -84,7 +84,7 @@
     id: 10,
     name: 'Video Course Platform',
     description: 'This project showcases an interactive video course platform designed for speed and practicality across a range of subjects. Leveraging cutting-edge technologies like NextJS, Sanity, and Vercel, the platform delivers a seamless and efficient learning experience. ',
-    images: ['./data/Projects_Imgs/veig/veig1_(Medium).png', './data/Projects_Imgs/veig/veig2_intro.png', './data/Projects_Imgs/veig/veig3_kurs_page.png'],
+    images: ['./data/Projects_Imgs/veig/veig1_(Medium).webp', './data/Projects_Imgs/veig/veig2_intro.webp', './data/Projects_Imgs/veig/veig3_kurs_page.webp'],
     technologies: ['./assets/nextjs.png', './assets/react.svg', './assets/sanity.png', './assets/figma.svg'],
     links: ['https://github.com/FormBergenVeig/veig'],
   },
@@ -93,7 +93,7 @@
     name: 'Storyteller App',
     description:
       'Introducing an AI-powered storytelling app tailored for motivational and educational tales for children. At its core, this app leverages the capabilities of the Midjourney and ChatGPT APIs for dynamic content creation. \n Features: \n - A dedicated "Parent Settings" section, allowing customization of story themes for motivational or educational purposes, along with other preferences tailored to your child\'s learning journey. \n - Voice input functionality, designed with a child-friendly interface for effortless interaction. Output options: \n - Text format, ideal for reading. \n - Text-to-speech feature, perfect for auditory learners.',
-    images: ['./data/Projects_Imgs/Storyteller/storyscrn.png', './data/Projects_Imgs/Storyteller/inputscrn.png', './data/Projects_Imgs/Storyteller/welcomescrn.png'],
+    images: ['./data/Projects_Imgs/Storyteller/storyscrn.webp', './data/Projects_Imgs/Storyteller/inputscrn.webp', './data/Projects_Imgs/Storyteller/welcomescrn.webp'],
     technologies: ['./assets/react.svg', './assets/ChatGPT-Logo.png', './assets/Midjourney-logo.png', './assets/figma.svg'],
     links: ['https://github.com/As-Tomas/Storyteller-App'],
   },
@@ -103,8 +103,8 @@
     name: 'AI Lice detection',
     description:
       'I led the development of a full-stack architecture using Docker, MinIO, TimescaleDB, and Elasticsearch, optimizing container security and performance through least privilege principles and resource constraints. I integrated Label Studio for image annotation, creating data pipelines for media storage and metadata management. Additionally, I developed real-time camera uptime monitoring systems with API endpoints, logging via the ELK Stack, and dynamic UI components in React. My work also included database design, metadata handling, and the documentation of system architecture for seamless cross-team collaboration and future cloud transitions.',
-    images: ['./assets/NoPreview.png'],
-    technologies: ['./assets/react.svg', './assets/docker.png', './assets/ELKStack.png', './assets/minio.png'],
+    images: ['./assets/NoPreview.webp'],
+    technologies: ['./assets/react.svg', './assets/docker.webp', './assets/ELKStack.webp', './assets/minio.png'],
     links: [],
   },
   {
@@ -112,8 +112,8 @@
     name: 'Accounting Operations Automation',
     description:
       'A safety-first accounting automation and assistant system built and validated in a dedicated test environment. I created reusable workflows for supplier invoices, bank statements, payment settlements, e-commerce CSV imports, bank reconciliation, VAT, period closing, reminders, sales invoices, and year-end controls.\n\nThe system uses explicit approval gates, duplicate protection, post-write read-back verification, and strict production read-only rules. Sensitive personal and business data is minimized before being passed to an LLM. The latest verified build passed 561 automated tests, TypeScript checks, and generated 28 working application routes.',
-    images: ['./data/Projects_Imgs/AccountingOperationsAutomation/futuristicOffice.png'],
-    technologies: ['./assets/nextjs.png', './assets/react.svg', './assets/node.svg', './assets/docker.png'],
+    images: ['./data/Projects_Imgs/AccountingOperationsAutomation/futuristicOffice.webp'],
+    technologies: ['./assets/nextjs.png', './assets/react.svg', './assets/node.svg', './assets/docker.webp'],
     links: [],
   },
   {
@@ -121,8 +121,8 @@
     name: 'E-commerce Operations & Automation Platform',
     description:
       'A modular operations and automation platform for a WooCommerce store. I built a task queue and worker system, risk-based approval flows, a Discord bot, an administration dashboard, and a complete audit trail for every action.\n\nThe platform processes orders, prepares supplier hand-offs, collects product data, updates prices from supplier XML feeds, audits product SEO, generates metadata, analyzes website logs, and monitors search performance. Scheduled checks cover orders, website errors, SEO, and search visibility. Development and automated end-to-end testing were performed in a dedicated staging environment to protect the production store.',
-    images: ['./data/Projects_Imgs/E-commerceOperations/futuristicAcounting.png'],
-    technologies: ['./assets/node.svg', './assets/wordpress.svg', './assets/docker.png', './assets/js.svg'],
+    images: ['./data/Projects_Imgs/E-commerceOperations/futuristicAcounting.webp'],
+    technologies: ['./assets/node.svg', './assets/wordpress.svg', './assets/docker.webp', './assets/js.svg'],
     links: [],
   },
 ];

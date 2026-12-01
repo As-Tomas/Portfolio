@@ -304,16 +304,9 @@ body::after {
   mask-image: linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%);
 }
 
-@property --aurora-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
 .aurora-ring {
   position: relative;
   z-index: 0;
-  --aurora-angle: 0deg;
 }
 
 .aurora-ring::before {
@@ -323,7 +316,6 @@ body::after {
   border-radius: 999px;
   padding: 2px;
   background: conic-gradient(
-    from var(--aurora-angle),
     var(--aurora-sunset-1),
     var(--aurora-sunset-2),
     var(--aurora-sunset-3),
@@ -335,80 +327,37 @@ body::after {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0.85;
-  animation: auroraOrbit 8s linear infinite;
   z-index: -1;
-}
-
-@keyframes auroraOrbit {
-  from {
-    --aurora-angle: 0deg;
-  }
-  to {
-    --aurora-angle: 360deg;
-  }
 }
 
 .floating-orb {
   position: absolute;
-  border-radius: 999px;
-  filter: blur(120px);
   opacity: 0.5;
   pointer-events: none;
-  animation: floatOrb 22s ease-in-out infinite alternate;
 }
 
 .floating-orb.lagoon {
   background: radial-gradient(
-    circle at 30% 30%,
-    rgba(0, 245, 212, 0.6),
-    transparent 65%
+    circle closest-side,
+    rgba(0, 245, 212, 0.36),
+    transparent
   );
 }
 
 .floating-orb.aurora {
   background: radial-gradient(
-    circle at 20% 20%,
-    rgba(247, 37, 133, 0.55),
-    transparent 70%
+    circle closest-side,
+    rgba(247, 37, 133, 0.33),
+    transparent
   );
 }
 
 .floating-orb.sunset {
   background: radial-gradient(
-    circle at 60% 40%,
-    rgba(255, 137, 6, 0.6),
-    transparent 70%
+    circle closest-side,
+    rgba(255, 137, 6, 0.36),
+    transparent
   );
-}
-
-@keyframes floatOrb {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(40px, -30px, 0) scale(1.1);
-  }
-  100% {
-    transform: translate3d(-20px, 30px, 0) scale(0.92);
-  }
-}
-
-@media (max-width: 768px) {
-  .floating-orb {
-    filter: blur(80px);
-  }
-
-  @keyframes floatOrb {
-    0% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    50% {
-      transform: translate3d(20px, -15px, 0) scale(1.05);
-    }
-    100% {
-      transform: translate3d(-10px, 15px, 0) scale(0.95);
-    }
-  }
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
